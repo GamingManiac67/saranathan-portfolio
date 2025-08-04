@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saranathan's Portfolio</title>
+    <!-- Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font and basic styling */
+        body {
+            font-family: 'VT323', monospace;
+            scroll-behavior: smooth;
+        }
+        
+        /* Animation for sections fading in */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animated-section {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* Canvas for the code rain background */
+        #matrix-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Styling for the content containers */
+        .content-card {
+            background-color: rgba(17, 24, 39, 0.9);
+        }
+
+        /* Custom scrollbar for a themed look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171717;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #059669;
+        }
+
+        /* Blinking cursor for the typing effect */
+        .blinking-cursor {
+            font-weight: bold;
+            font-size: 1.5em;
+            color: #fff;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% {
+                visibility: hidden;
+            }
+        }
+    </style>
+    <!-- Load VT323 font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-green-400">
+
+    <!-- Matrix Code Rain Canvas -->
+    <canvas id="matrix-background"></canvas>
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-80 backdrop-blur-sm">
+        <nav class="container mx-auto px-6 py-4 flex flex-wrap justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-green-400 hover:text-green-300 transition-colors">
+                SARANATHAN
+            </a>
+            <div class="flex flex-wrap space-x-2 md:space-x-8 mt-2 md:mt-0">
+                <a href="#home" class="text-gray-300 hover:text-green-400 transition-colors">Home</a>
+                <a href="#about" class="text-gray-300 hover:text-green-400 transition-colors">About</a>
+                <a href="#experience" class="text-gray-300 hover:text-green-400 transition-colors">Experience</a>
+                <a href="#conferences" class="text-gray-300 hover:text-green-400 transition-colors">Conferences</a>
+                <a href="#projects" class="text-gray-300 hover:text-green-400 transition-colors">Projects</a>
+                <a href="#course-projects" class="text-gray-300 hover:text-green-400 transition-colors">Course Projects</a>
+                <a href="#skills" class="text-gray-300 hover:text-green-400 transition-colors">Skills</a>
+                <a href="#contact" class="text-gray-300 hover:text-green-400 transition-colors">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Sections -->
+    <main class="pt-20">
+
+        <!-- Home Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center text-center p-6">
+            <div class="space-y-6">
+                <!-- New catchy phrase based on user request -->
+                <p class="text-xl md:text-2xl text-green-400 max-w-2xl mx-auto mb-4">
+                    My world is a symphony of 0s and 1s.
+                </p>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-green-400">
+                    <span class="text-white">Hi, I'm</span> Saranathan
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto">
+                    I'm a <span id="typing-text" class="text-green-300 font-bold"></span><span class="blinking-cursor">|</span>
+                </p>
+                <a href="#experience" class="inline-block mt-4 px-8 py-3 bg-black border border-green-400 text-green-400 font-semibold rounded-full hover:bg-green-400 hover:text-black transition-colors transform hover:scale-105">
+                    View My Work
+                </a>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-20 md:py-32 container mx-auto px-6 animated-section">
+            <h2 class="text-4xl font-bold text-green-400 text-center mb-12">About Me</h2>
+            <div class="max-w-4xl mx-auto content-card rounded-xl shadow-lg p-8 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/3">
+                    <!-- Updated with a placeholder image that can be easily replaced by the user's photo -->
+                    <img src="https://placehold.co/400x400/000000/10B981?text=SARANATHAN" alt="Saranathan's Photo" class="rounded-full w-64 h-64 mx-auto object-cover border-4 border-green-400">
+                    <!-- Replace the src above with your actual image URL, for example: "images/profile.jpg" -->
+                </div>
+                <div class="md:w-2/3 text-center md:text-left space-y-4">
+                    <h3 class="text-2xl font-semibold text-white">Final Year Undergraduate, IIT Madras</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        I’m a final-year Electrical Engineering undergraduate at IIT Madras, with a strong passion for digital circuits and signal processing. I’m particularly interested in how theory meets practice—especially within communication systems and hardware design.
+
+                        My experience spans digital modulation schemes (OFDM, PAM-4, NRZ), channel modeling, and FPGA-based system development. I’ve worked extensively with tools like PYNQ, VITIS HLS, and Vivado to implement and accelerate hardware solutions.
+
+                        I enjoy working at the crossroads of digital design, embedded systems, and communication technologies, and I’m always eager to take on challenging engineering problems through collaboration and continuous learning.
+                    </p>
+                    <a href="#skills" class="inline-block mt-4 text-green-400 hover:text-green-300 font-medium">Explore My Skills →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-20 md:py-32 container mx-auto px-6 animated-section">
+            <h2 class="text-4xl font-bold text-green-400 text-center mb-12">Experience</h2>
+            <div class="space-y-12">
+                <!-- Texas Instruments Internship (Summer) -->
+                <div class="content-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <div class="flex items-center gap-4 mb-4">
+                        <!-- Placeholder for the Texas Instruments logo -->
+                        <img src="https://placehold.co/60x60/000000/10B981?text=TI" alt="Texas Instruments Logo" class="rounded-lg border-2 border-green-400">
+                        <h3 class="text-2xl font-semibold text-white">Digital Intern at Texas Instruments India</h3>
+                    </div>
+                    <p class="text-gray-300 mt-1">Summer Internship, 2025</p>
+                    <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                        <li>Simulated a 1.28Gb/s NRZ serial communication link on a high-speed PCB, implementing adaptive filters (DFE and FFE) to achieve a Bit Error Rate (BER) of $10^{-12}$.</li>
+                        <li>Modeled channel impairments like ISI and Jitter using MATLAB, designing equalization techniques to enhance signal integrity and link performance.</li>
+                        <li>Investigated and compared the performance of digital modulation schemes (OFDM, PAM-4, NRZ) across different communication channels.</li>
+                        <li>Focused on digital signal processing and robust signal recovery in noisy environments.</li>
+                    </ul>
+                </div>
+                <!-- ZENLAB Internship (Winter) -->
+                <div class="content-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <div class="flex items-center gap-4 mb-4 flex-wrap">
+                        <!-- Placeholder for the ZENLAB logo -->
+                        <img src="https://placehold.co/60x60/000000/10B981?text=ZENLAB" alt="ZENLAB Logo" class="rounded-lg border-2 border-green-400">
+                        <!-- Placeholder for the IISc Bangalore logo -->
+                        <img src="https://placehold.co/60x60/000000/10B981?text=IISc" alt="IISc Bangalore Logo" class="rounded-lg border-2 border-green-400">
+                        <h3 class="text-2xl font-semibold text-white">Research Intern at ZENLAB, IISc Bangalore</h3>
+                    </div>
+                    <p class="text-gray-300 mt-1">December 2023 - January 2024</p>
+                    <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                        <li>Implemented OFDM on FPGA using the PYNQ (Python Productivity for ZYNQ) board.</li>
+                        <li>Developed hardware-accelerated algorithms using VITIS HLS and Vivado for FPGA function acceleration.</li>
+                        <li>Integrated PYNQ FPGA with Arduino Uno via I2C for real-time data exchange and signal processing.</li>
+                    </ul>
+                </div>
+                <!-- ERNET India Internship (Summer) -->
+                <div class="content-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <div class="flex items-center gap-4 mb-4 flex-wrap">
+                        <!-- Placeholder for the ERNET India logo -->
+                        <img src="https://placehold.co/60x60/000000/10B981?text=ERNET" alt="ERNET India Logo" class="rounded-lg border-2 border-green-400">
+                        <!-- Placeholder for the IIT Madras logo -->
+                        <img src="https://placehold.co/60x60/000000/10B981?text=IITM" alt="IIT Madras Logo" class="rounded-lg border-2 border-green-400">
+                        <h3 class="text-2xl font-semibold text-white">Project Intern at ERNET India, IITM Research Park</h3>
+                    </div>
+                    <p class="text-gray-300 mt-1">May 2024 - August 2024</p>
+                    <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                        <li>Presented a poster titled 'Investigation on FSO and Hybrid FSO/RF Communication Systems' at the 16th International Conference on Fiber Optics and Photonics, 2024.</li>
+                        <li>Simulated a 1.3km free-space optical link in MATLAB to analyze power, sensitivity, and Bit Error Rate.</li>
+                        <li>Evaluated attenuation and atmospheric impacts on optical signals under different scenarios.</li>
+                        <li>Developed a hybrid communication system combining Free-Space Optics (FSO) and RF (Radio Frequency) communication, with a backend server using socket programming for seamless mode switching.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Conferences Section -->
+        <section id="conferences" class="py-20 md:py-32 container mx-auto px-6 animated-section">
+            <h2 class="text-4xl font-bold text-green-400 text-center mb-12">Conferences</h2>
+            <div class="max-w-4xl mx-auto content-card rounded-xl shadow-lg p-8 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/3 flex-shrink-0">
+                    <!-- Placeholder for the conference poster image -->
+                    <img src="https://placehold.co/400x400/000000/10B981?text=Conference+Poster" alt="Conference Poster" class="w-full h-auto rounded-lg border-2 border-green-400">
+                </div>
+                <div class="md:w-2/3 text-center md:text-left space-y-4">
+                    <h3 class="text-2xl font-semibold text-white">Presented research at the 16th International Conference on Fiber Optics and Photonics, 2024.</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        I co-authored and presented a poster titled "Investigation on FSO and Hybrid RF/FSO Communication System." This work, a collaboration with Saran Prithive during a summer internship at ERNET, explored advanced communication systems, specifically focusing on Free-Space Optics and Hybrid RF/FSO technologies. The experience provided a valuable opportunity to share our findings and engage with leading experts in the field.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 md:py-32 container mx-auto px-6 animated-section">
+            <h2 class="text-4xl font-bold text-green-400 text-center mb-12">Projects</h2>
+            <div class="space-y-12">
+                <!-- Rust-Based WiFi Stack Project -->
+                <div class="content-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-2xl font-semibold text-white">Rust-Based WiFi Stack Development</h3>
+                    <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                        <li>Developed an open-source 802.11 WiFi stack for ESP32 using Rust, eliminating dependency on proprietary MAC layer implementations.</li>
+                        <li>Reverse-engineered hardware registers and software to create a fully open-source networking stack.</li>
+                        <li>Implemented a dual-architecture system with a C-based hardware initialization layer and a Rust-based MAC stack.</li>
+                    </ul>
+                </div>
+                <!-- Constraint Floorplanning in VLSI -->
+                <div class="content-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-2xl font-semibold text-white">Constraint Floorplanning in VLSI</h3>
+                    <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                        <li>Developed a VLSI floorplanning algorithm using SMT solver and Simulated Annealing techniques.</li>
+                        <li>Optimized component placement, minimized area usage, and improved layout efficiency while adhering to placement constraints.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Projects Section -->
+        <section id="course-projects" class="py-20 md:py-32 container mx-auto px-6 animated-section">
+            <h2 class="text-4xl font-bold text-green-400 text-center mb-12">Course Projects</h2>
+            <div class="space-y-12">
+                <!-- Digital IC Design -->
+                <div class="content-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-2xl font-semibold text-white">Digital IC Design</h3>
+                    <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                        <li>Created the schematic for a Ripple Carry Adder using Xschem and designed its layout with KLayout software.</li>
+                        <li>Performed Static Timing Analysis (STA) and used Yosys for synthesis and evaluation of various adder architectures.</li>
+                    </ul>
+                </div>
+                <!-- Microprocessor Theory and Lab -->
+                <div class="content-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-2xl font-semibold text-white">Microprocessor Theory and Lab</h3>
+                    <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                        <li>Implemented Wallace Multiplier using Verilog & Booth's restoring algorithm in AVR.</li>
+                        <li>Utilized AVR and ARM Assembly for factorial calculations. Developed external interrupt systems with push-button simulation and ISR for LED toggling.</li>
+                        <li>Programmed ADC using ARM assembly with C interfacing via Keil uVision for quantization error analysis.</li>
+                    </ul>
+                </div>
+                <!-- Intro to Physical Design Automation -->
+                <div class="content-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-2xl font-semibold text-white">Intro to Physical Design Automation</h3>
+                    <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                        <li>Engineered a global routing algorithm using a A* for efficient signal path optimization.</li>
+                        <li>Implemented automated placement algorithms and floorplanning strategies. Integrated CDCL algorithms for SAT solver optimizations in logic verification.</li>
+                    </ul>
+                </div>
+                <!-- Digital Systems and Lab -->
+                <div class="content-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-2xl font-semibold text-white">Digital Systems and Lab</h3>
+                    <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                        <li>Engineered a traffic signal countdown timer, starting at 15 and decrementing to 0 at roughly 1 Hz.</li>
+                        <li>The design utilizes a 555 timer and 7-segment displays along with a binary-to-BCD converter.</li>
+                    </ul>
+                </div>
+                <!-- Analog Systems and Lab -->
+                <div class="content-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-2xl font-semibold text-white">Analog Systems and Lab</h3>
+                    <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                        <li>Achieved synchronization of light and sound by modulating LED brightness in response to input frequency variations.</li>
+                        <li>Employed PWM output conversion from single-ended to differential for effective speaker signal amplification.</li>
+                        <li>Integrated Class-D amplifier with half-bridge driver for speaker output using CMOS inverter buffers.</li>
+                    </ul>
+                </div>
+                <!-- Applied Programming Lab -->
+                <div class="content-card rounded-xl shadow-lg p-6 lg:p-8">
+                    <h3 class="text-2xl font-semibold text-white">Applied Programming Lab</h3>
+                    <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                        <li>Implemented a circuit solver using Modified Nodal Analysis matrix method by utilising Gaussian elimination.</li>
+                        <li>Utilised FFT and SciPy library to perform Non-linear curve fitting for complex noise-mixed functions.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="py-20 md:py-32 container mx-auto px-6 animated-section">
+            <h2 class="text-4xl font-bold text-green-400 text-center mb-12">Technical Skills</h2>
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Languages</h3>
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">Rust</span>
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">C++</span>
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">C</span>
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">Python</span>
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">Verilog</span>
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">ARM and AVR Assembly</span>
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">Matlab</span>
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">JavaScript</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Tools</h3>
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">Xschem</span>
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">NGSpice</span>
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">Klayout</span>
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">LTSpice</span>
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">Keil stdio</span>
+                        <span class="bg-gray-800 text-green-400 text-sm font-medium px-3 py-1 rounded-full border border-green-400">Microchip Studio</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 md:py-32 container mx-auto px-6 text-center animated-section">
+            <h2 class="text-4xl font-bold text-green-400 mb-4">Get in Touch</h2>
+            <div class="max-w-2xl mx-auto">
+                <p class="text-gray-300 mb-8">
+                    I'm always open to new opportunities and collaborations. Feel free to reach out!
+                </p>
+                <a href="mailto:saranathand67@gmail.com" class="inline-block px-8 py-3 bg-black border border-green-400 text-green-400 font-semibold rounded-full hover:bg-green-400 hover:text-black transition-colors transform hover:scale-105">
+                    Say Hello
+                </a>
+                <div class="mt-8 flex justify-center space-x-6 text-2xl text-green-400">
+                    <!-- Social media icons - replace '#' with your links -->
+                    <a href="https://github.com/GamingManiac67" class="hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.417 2.865 8.168 6.83 9.576.5.087.683-.233.683-.58V19.4c-2.731.6-3.714-1.2-3.714-1.2-.445-1.12-1.09-1.417-1.09-1.417-.893-.607.07-.596.07-.596.985.07 1.498 1.007 1.498 1.007.87 1.49 2.22 1.06 2.766.81.09-.63.34-1.06.63-1.305-2.11-.237-4.322-1.054-4.322-4.708 0-1.04.37-1.895 1.025-2.563-.103-.238-.444-1.21.098-2.523 0 0 .84-.257 2.75 1.018A9.23 9.23 0 0112 6.842c.812.002 1.625.11 2.398.324 1.91-1.275 2.75-1.018 2.75-1.018.54 1.314.198 2.285.1 2.523.655.668 1.025 1.523 1.025 2.563 0 3.662-2.213 4.469-4.325 4.708.358.307.678.915.678 1.846V20.5c0 .355.183.67.687.585C19.14 20.185 22 16.43 22 12.017 22 6.484 17.522 2 12 2z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/saranathan_67/" class="hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.013 4.85.07c3.252.148 4.772 1.666 4.92 4.919.057 1.266.07 1.645.07 4.849 0 3.204-.013 3.584-.07 4.85-0.149 3.252-1.668 4.772-4.92 4.92-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.013-4.85-.07-3.252-0.149-4.771-1.668-4.92-4.92-0.058-1.265-0.07-1.644-0.07-4.85 0-3.204.013-3.584.07-4.85 0.149-3.252 1.667-4.772 4.92-4.92 1.265-0.058 1.644-0.07 4.85-0.07zM12 0C8.755 0 8.356 0.014 7.052 0.074c-4.404 0.208-6.78 2.617-6.988 7.021-0.06 1.304-0.074 1.703-0.074 4.948s0.014 3.645 0.074 4.948c0.208 4.404 2.584 6.78 6.988 6.988 1.304 0.06 1.703 0.074 4.948 0.074s3.645-0.014 4.948-0.074c4.404-0.208 6.78-2.584 6.988-6.988 0.06-1.304 0.074-1.703 0.074-4.948s-0.014-3.645-0.074-4.948c-0.208-4.404-2.584-6.78-6.988-6.988C15.645 0.014 15.245 0 12 0zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zM12 16c-2.227 0-4-1.773-4-4s1.773-4 4-4 4 1.773 4 4-1.773 4-4 4zM16.03 7.031c-0.841 0-1.521 0.68-1.521 1.521 0 0.841 0.68 1.521 1.521 1.521 0.841 0 1.521-0.68 1.521-1.521 0-0.841-0.68-1.521-1.521-1.521z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/saranathan-d-8098a4260/" class="hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.766s.784-1.766 1.75-1.766 1.75.79 1.75 1.766-.783 1.766-1.75 1.766zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-6 text-center text-gray-500 text-sm">
+        <div class="container mx-auto px-6">
+            &copy; 2025 Saranathan. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for the Matrix-style code rain effect
+        window.onload = function() {
+            const canvas = document.getElementById('matrix-background');
+            const context = canvas.getContext('2d');
+
+            // Set canvas size to the window dimensions
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const katakana = 'アァカサタナハマヤャラワガザダバパ';
+            const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const nums = '0123456789';
+            const characters = katakana + latin + nums;
+
+            const fontSize = 16;
+            const columns = Math.floor(canvas.width / fontSize);
+
+            const drops = [];
+            for (let i = 0; i < columns; i++) {
+                drops[i] = 1;
+            }
+
+            function draw() {
+                // Dim the background
+                context.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                context.fillRect(0, 0, canvas.width, canvas.height);
+
+                context.fillStyle = '#10b981'; // Green color for the code
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = characters.charAt(Math.floor(Math.random() * characters.length));
+                    context.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    // Send the drop back to the top randomly
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+
+            // Start the animation loop
+            setInterval(draw, 33); // Adjust speed here
+            
+            // JavaScript for the typing effect
+            const textElement = document.getElementById('typing-text');
+            const phrases = [
+                "Digital Design Engineer.",
+                "Signal Processing Engineer.",
+                "Electrical Engineer.",
+                "FPGA Logic Designer.",
+                "Hardware-Accelerated Algorithms Specialist."
+            ];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let currentPhrase = '';
+
+            function type() {
+                const fullPhrase = phrases[phraseIndex];
+                if (isDeleting) {
+                    currentPhrase = fullPhrase.substring(0, currentPhrase.length - 1);
+                } else {
+                    currentPhrase = fullPhrase.substring(0, currentPhrase.length + 1);
+                }
+
+                textElement.textContent = currentPhrase;
+
+                let typingSpeed = isDeleting ? 75 : 150;
+                
+                // Add a pause at the end of a phrase
+                if (!isDeleting && currentPhrase === fullPhrase) {
+                    typingSpeed = 1500;
+                    isDeleting = true;
+                } else if (isDeleting && currentPhrase === '') {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    typingSpeed = 500;
+                }
+
+                setTimeout(type, typingSpeed);
+            }
+
+            // Start the typing animation once the page is loaded
+            type();
+        };
+    </script>
+</body>
+</html>
